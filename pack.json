@@ -1,0 +1,124 @@
+{
+  "mods": [
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/DynamicSurroundings-5.0.0.3.jar",
+      "sha1": "160e1bb9a64688c06bab618f5a45b7332a7c549e"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/FancyBlockParticles-1.18.2-forge-18.2.1.0.jar",
+      "sha1": "1fc04a8ae07ff87b5f24fcc551f3e54a9810a9a3"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/Forge-1.18.2-Pollen-1.6.0.jar",
+      "sha1": "b31e927ba61603a88e225a094ecb8aec5735851c"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/ParCool-1.18.2-3.4.3.3.jar",
+      "sha1": "23ec201d78c2f03cc1af1fca73c129c3bd5ab9d6"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/architectury-4.12.94-forge-1.18.2.jar",
+      "sha1": "a6705e4ae7acb91870cdb63bc86dadf3dd97ec08"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/astikorcarts-1.18.2-1.1.2.jar",
+      "sha1": "35811b5e9b4a62b7e4748c25e5c97d6f0c38bb6c"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/bettervillage-forge-1.18.2-3.3.1.jar",
+      "sha1": "bcaa525acb52507660fc169f703a7f04c3181364"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/blockysiege-5.0.2-1.18.2.jar",
+      "sha1": "fc07071233064cee2ad8791440ded3aa95e507ef"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/butchersdelight-beta-1.18.2-2.1.0.jar",
+      "sha1": "3840713d1d2ace418e58db22d13f67cbabbd95fd"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/cloth-config-6.5.133-forge.jar",
+      "sha1": "8e57dc117fd0e36df3951ae7f975823bf84f0229"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/corail-backpack-1.18.2-130.jar",
+      "sha1": "ad28446e19b26959d634d426cefc87ae363f7e88"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/corpse-1.18.2-1.0.2.jar",
+      "sha1": "e98234b7ef6756d0388ce995cbd5df1fc8f73dd2"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/create-1.18.2-0.5.1.i.jar",
+      "sha1": "e40c46604993ff775cd98dd5eb7c95ec1bfe6893"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/createbigcannons-5.6.0-mc.1.18.2-forge.jar",
+      "sha1": "607a11d3792c775f9706dec30b500bc2f5a49965"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/creativecore_forge_v2.11.27_mc1.18.2.jar",
+      "sha1": "9a4c2e6f287a4be55e767de8219f5946327e41fd"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/farmersdelight-1.18.2-1.2.3.jar",
+      "sha1": "61a06b19d2e767fae0ccf4489cf9efd454d48663"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/ferritecore-4.2.2-forge-1.18.2.jar",
+      "sha1": "e9e0e711de47112dc53e24dc008da1f598834c4f"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/geckolib-forge-1.18-3.0.57.jar",
+      "sha1": "014bfa85af8d7f75e239abc204bb763c9e4d21e2"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/hopobettermineshaft-1.18.2-1.1.3c.jar",
+      "sha1": "d15faaa109fdb50afb8ab6615548b8e2aa3b2d78"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/journeymap-1.18.2-5.9.8-forge.jar",
+      "sha1": "77f801d6ad76f71e5dbcbd525979b832c522f46f"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/kotlinforforge-3.12.0-all.jar",
+      "sha1": "cf09c1be6d8950e3f7551f02f141818aee5a3ec0"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/libraryferret-forge-1.18.2-4.0.0.jar",
+      "sha1": "934ca27333c5a146822ab29debc2369726897d30"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/mapfrontiers-1.18.2-2.5.1.jar",
+      "sha1": "a390bb17f86b5a02ab3f9855ba857e9d64b0d9ff"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/preview_OptiFine_1.18.2_HD_U_H9_pre3.jar",
+      "sha1": "c2bf213b4f60b6a29e402e3eaf219a4c85a5d1e6"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/reiplugincompatibilities-forge-8.0.83.jar",
+      "sha1": "cf4f91b82e433b55d057d90d16edabffc7d96ce8"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/roughlyenoughitems-8.4.778-forge.jar",
+      "sha1": "4357f228b1b8ba96b2cd21fcea9c43e00395b459"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/sliceanddice-forge-1.4.0.jar",
+      "sha1": "133e9e181dec08c6c3443bc6abecda2d5f01459e"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/steam_rails-1.4.8forge-mc1.18.2-build.23.jar",
+      "sha1": "a15a53e3c4afb7962a34c1cdebec5157766c17f1"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/tectonic-forge-1.18-2.3.5a.jar",
+      "sha1": "59e24cf51057f05e1af592d8034342de501500b3"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/voicechat-forge-1.18.2-2.6.24.jar",
+      "sha1": "ec7147053f76d31d00664245b49b59284de45cfa"
+    }
+  ]
+}
