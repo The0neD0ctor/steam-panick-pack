@@ -124,5 +124,40 @@
       "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/voicechat-forge-1.18.2-2.6.24.jar",
       "sha1": "ec7147053f76d31d00664245b49b59284de45cfa"
     }
+  ],
+  "skins": [
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/TheOneDoctor.png",
+      "sha256": "17b077675f844c96e7bab05e4f3cedf7a45c049542e0fcffbb04293e6b00c94a"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/Nirk_S.png",
+      "sha256": "4d8a8318b561ba96b7138bd6fc65ee5f0c065bb22acf0ce4c9ec7a6b3b26720f"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/DubenkO.png",
+      "sha256": "04d7b21bbd4d323c79e70ef85e1961cca49722c41fb36dad0fb39f6d8eb38c38"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/Koliandr.png",
+      "sha256": "f7f90a76b923fba7dcf7bdb985fdba18d7bcb0c0dad19b78871e98f993898524"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/Miss_Red.png",
+      "sha256": "a5dc4dff7156efd2e63a69250125e7ef606759f8f6ab40947b1bfa72b3df4add"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/Uncle_Spiegel.png",
+      "sha256": "8bbd2a45924e2e0e01dedfc6ed4d1f3237d97e376839887b877036370539a2e1"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/XeDiak.png",
+      "sha256": "8209aaf1fbc11a29b16c58e6656b2e75fc35882ba6040b99fc555fe317f96d75"
+    },
+    {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/Tvorbo.png",
+      "sha256": "47a35e0545f1a6d4174ca6dd2524e28337878c7b2c38b56af804c5d72099872f"
+    }
   ]
 }
+
