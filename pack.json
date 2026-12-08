@@ -1,6 +1,10 @@
 {
   "mods": [
     {
+      "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/customskinloader_forgev2-14.27.jar",
+      "sha256": "551b1c7452b34b62e50429159217505d2f6c100cd9dbe8c61b8ff17413d328a3"
+    },
+    {
       "url": "https://github.com/The0neD0ctor/steam-panick-pack/releases/download/v1.0/DynamicSurroundings-5.0.0.3.jar",
       "sha1": "160e1bb9a64688c06bab618f5a45b7332a7c549e"
     },
