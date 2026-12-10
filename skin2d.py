@@ -153,6 +153,7 @@ class SkinWidget(QWidget):
         self._yaw = math.radians(-25)
         self._pitch = math.radians(-8)
         self._drag = None
+        self._zoom = 1.10
         self.setMinimumSize(200, 300)
         self.setCursor(Qt.CursorShape.OpenHandCursor)
         self._idle = QTimer(self, interval=40, timeout=self._tick)
@@ -194,17 +195,39 @@ class SkinWidget(QWidget):
         if img is None:
             return
         yaw, pitch = self._yaw, self._pitch
-        scale = min(w / 38.0, h / 44.0)
+        scale = min(w / 30.0, h / 32.0)
         cx, cy = w / 2.0, h * 0.86
 
         # тень под ногами
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(0, 0, 0, 80))
-        p.drawEllipse(QPointF(cx, cy + 1.7 * scale), 9 * scale, 2.2 * scale)
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        w, h = self.width(), self.height()
+        p.fillRect(self.rect(), QColor("#0a0e13"))
+        img = self._img
+        if img is None:
+            return
+        yaw, pitch = self._yaw, self._pitch
+        scale = min(w / 38.0, h / 44.0) * self._zoom
+        cx, cy = w / 2.0, h * 0.86
 
         def proj(pt):
             x, y, z = _rot(pt, yaw, pitch)
             return QPointF(cx + x * scale, cy - y * scale)
+
+        # тень: эллипс в плоскости земли — повторяет наклон камеры.
+        # При взгляде снизу (pitch <= 0) её не видно, как и в жизни.
+        if pitch > 0.03:
+            o = proj((0, 0, 0))
+            dx1, dy1 = proj((9, 0, 0)).x() - o.x(), proj((9, 0, 0)).y() - o.y()
+            dx2, dy2 = proj((0, 0, 4)).x() - o.x(), proj((0, 0, 4)).y() - o.y()
+            t = QTransform(dx1, dy1, dx2, dy2, o.x(), o.y())
+            p.save()
+            p.setTransform(t)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor(0, 0, 0, 90))
+            p.drawEllipse(QRectF(-1, -1, 2, 2))
+            p.restore()
 
         draw = []
         for bounds, tex in _PARTS:

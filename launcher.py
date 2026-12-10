@@ -9,7 +9,10 @@ from PyQt6.QtCore import (Qt, pyqtSignal, QTimer, QVariantAnimation,
 from PyQt6.QtGui import QImage, QFont, QFontMetrics, QColor, QPainter, QTextCursor
 from theme import T, S, qss, PLAY_QSS, MONO, ELIDE
 from skin2d import SkinWidget, convert_skin, make_default_skin
+from widgets import ToggleSwitch
 import updater
+import sound
+
 
 try:
     import mc_core
@@ -214,6 +217,8 @@ class BuildCard(QFrame):
     def __init__(self, name, sub, locked=False):
         super().__init__()
         self.name, self.locked, self._selected, self._hover = name, locked, False, 0.0
+        self._breath = 0.0
+        self._breath_t = QTimer(self, interval=40, timeout=self._breath_tick)
         self.setFixedHeight(72)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         v = QVBoxLayout(self)
@@ -259,6 +264,18 @@ class BuildCard(QFrame):
 
     def set_selected(self, on):
         self._selected = on
+        if on:
+            self._breath_t.start()
+        else:
+            self._breath = 0.0
+            self._breath_t.stop()
+        self.update()
+
+    def _breath_tick(self):
+        if not self._selected:
+            self._breath_t.stop()
+            return
+        self._breath = (self._breath + 0.025) % 1.0
         self.update()
 
     def start_flash(self):
@@ -279,7 +296,10 @@ class BuildCard(QFrame):
         bg = _mix(BG2, CARD, 0.5 + 0.5 * self._hover)
         border = _mix(BORDER, ACCENT, 0.55 * self._hover)
         if self._selected:
-            border = QColor(ACCENT)
+            glow = _mix(ACCENT, "#ffffff",
+                        0.5 + 0.5 * math.sin(self._breath * 2 * math.pi))
+            border = glow
+
         if getattr(self, "_flash", False):
             border = QColor(ERR)
         p.fillRect(self.rect(), bg)
@@ -440,7 +460,7 @@ class SettingsDialog(QDialog):
     def __init__(self, parent, cfg):
         super().__init__(parent)
         self.setWindowTitle("НАСТРОЙКИ ПАНЕЛИ")
-        self.setFixedSize(420, 260)
+        self.setFixedSize(420, 300)
         self.setStyleSheet(f"background:{BG}; color:#d6e2ea; font-family:'{MONO}';")
         v = QVBoxLayout(self)
         v.setContentsMargins(22, 18, 22, 14)
@@ -448,17 +468,17 @@ class SettingsDialog(QDialog):
         t = QLabel("НАСТРОЙКИ // СИСТЕМА")
         t.setStyleSheet(f"color:{ACCENT}; font-size:{S(14)}px; letter-spacing:2px;")
         v.addWidget(t)
-        self.chk_debug = QCheckBox("ОТЛАДОЧНАЯ КОНСОЛЬ (ВКЛ/ВЫКЛ)")
-        self.chk_debug.setChecked(bool(cfg.get("debug_console", False)))
-        self.chk_debug.setStyleSheet(
-            f"color:#d6e2ea; font-family:'{MONO}'; font-size:{S(12)}px;"
-            f"QCheckBox::indicator {{ width:14px; height:14px; border:1px solid {BORDER};"
-            f"background:{BG2}; }} QCheckBox::indicator:checked {{ background:{ACCENT}; }}")
-        v.addWidget(self.chk_debug)
-        self.chk_hints = QCheckBox("ПОДСКАЗКИ ОПЕРАТОРА (ВКЛ/ВЫКЛ)")
-        self.chk_hints.setChecked(bool(cfg.get("hints", True)))
-        self.chk_hints.setStyleSheet(self.chk_debug.styleSheet())
-        v.addWidget(self.chk_hints)
+        self.tgl_debug = ToggleSwitch("ОТЛАДОЧНАЯ КОНСОЛЬ")
+        self.tgl_debug.setChecked(bool(cfg.get("debug_console", False)))
+        v.addWidget(self.tgl_debug)
+
+        self.tgl_hints = ToggleSwitch("ПОДСКАЗКИ ОПЕРАТОРА")
+        self.tgl_hints.setChecked(bool(cfg.get("hints", True)))
+        v.addWidget(self.tgl_hints)
+
+        self.tgl_sound = ToggleSwitch("ЗВУК ТЕРМИНАЛА")
+        self.tgl_sound.setChecked(bool(cfg.get("sound", True)))
+        v.addWidget(self.tgl_sound)
         hint = QLabel("Подсказки ведут по шагам: ник → личность → сборка.\n"
                       "Клик по серверу в статусе копирует его IP.\n"
                       "Отладка показывает консоль сразу при старте.")
@@ -506,6 +526,8 @@ class Launcher(QMainWindow):
 
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Window)
         self.cfg = load_cfg()
+        sound.set_enabled(bool(self.cfg.get("sound", True)))
+
         self.selected_build = None
         self.launching = False
         self.checking = False
@@ -592,7 +614,7 @@ class Launcher(QMainWindow):
                                     f"background:transparent;")
         left.addWidget(self.lbl_hint)
         left.addStretch()
-        bl.addLayout(left, 5)
+        bl.addLayout(left, 4)
 
         # правая колонка: оператор
         right = QVBoxLayout()
@@ -641,8 +663,6 @@ class Launcher(QMainWindow):
         row_tools.addWidget(self.btn_files)
         right.addLayout(row_tools)
         bl.addLayout(right, 3)
-
-
 
         # консоль + нижний ряд
         self.console = ConsolePanel()
@@ -794,6 +814,8 @@ class Launcher(QMainWindow):
     # ---------- подсказки и копирование IP ----------
     def _ip_copied(self, ip):
         QApplication.clipboard().setText(ip)
+        sound.copy_ip()
+
         if self.cfg.get("hints", True):
             self.set_footer(f"IP СКОПИРОВАН: {ip} · СЕТЕВАЯ ИГРА → CTRL+V", OK)
         else:
@@ -845,6 +867,7 @@ class Launcher(QMainWindow):
             return
         if card.locked:
             card.start_flash()
+            sound.error()
             self.set_footer(f"ОТКАЗ — МОДУЛЬ {card.name} ЗАПЕРТ", ERR)
             return
         for c in self.cards:
@@ -930,19 +953,23 @@ class Launcher(QMainWindow):
                           f"font-family:'{MONO}'; font-size:{S(13)}px;")
         box.setStandardButtons(QMessageBox.StandardButton.Ok)
         box.exec()
+        sound.exit_sound()
         self.close()
 
     # ---------- настройки ----------
     def open_settings(self):
         dlg = SettingsDialog(self, self.cfg)
         if dlg.exec():
-            self.cfg["debug_console"] = dlg.chk_debug.isChecked()
-            self.cfg["hints"] = dlg.chk_hints.isChecked()
+            self.cfg["debug_console"] = dlg.tgl_debug.isChecked()
+            self.cfg["hints"] = dlg.tgl_hints.isChecked()
+            self.cfg["sound"] = dlg.tgl_sound.isChecked()
+            sound.set_enabled(self.cfg["sound"])
             save_cfg(self.cfg)
             self._update_hints()
             (self.console.open_me if self.cfg["debug_console"] else self.console.close_me)()
             self.set_footer(f"НАСТРОЙКИ ПРИМЕНЕНЫ · ПОДСКАЗКИ: "
-                            f"{'ВКЛ' if self.cfg['hints'] else 'ВЫКЛ'}")
+                            f"{'ВКЛ' if self.cfg['hints'] else 'ВЫКЛ'} · "
+                            f"ЗВУК: {'ВКЛ' if self.cfg['sound'] else 'ВЫКЛ'}")
 
     # ---------- проверка сборки ----------
     def run_check(self):
@@ -982,6 +1009,7 @@ class Launcher(QMainWindow):
             self.set_footer(f"ДИАГНОСТИКА · ПРОБЛЕМ: {len(problems)}", ERR)
             box = QMessageBox(self)
             box.setWindowTitle("ДИАГНОСТИКА · ОТЧЁТ")
+            sound.denied()
             box.setText("ОБНАРУЖЕНЫ ОТКЛОНЕНИЯ:\n\n" + "\n".join(problems))
             box.setStyleSheet(f"background:{BG2}; color:{ERR}; font-family:'{MONO}';")
             box.exec()
@@ -992,6 +1020,7 @@ class Launcher(QMainWindow):
         try:
             mc_core.open_game_folder()
         except Exception as e:
+            sound.error()
             self.set_footer(f"НЕ УДАЛОСЬ ОТКРЫТЬ ПАПКУ: {type(e).__name__}", ERR)
 
     # ---------- запуск игры ----------
@@ -1000,26 +1029,32 @@ class Launcher(QMainWindow):
             return
         nick = self.input_nick.text().strip()
         if not nick:
+            sound.error()
             QMessageBox.warning(self, "ОТКАЗ В ДОСТУПЕ",
                                 "ИДЕНТИФИКАТОР ОПЕРАТОРА НЕ УКАЗАН.")
             return
         if not self.selected_build:
+            sound.error()
             QMessageBox.warning(self, "ОТКАЗ В ДОСТУПЕ",
                                 "СБОРКА НЕ ВЫБРАНА.\nВыберите запись в реестре сборок.")
             return
         if mc_core is None or not hasattr(mc_core, "launch"):
+            sound.error()
             QMessageBox.critical(self, "ОТКАЗ В ДОСТУПЕ",
                                  "ЯДРО ЗАПУСКА ПОВРЕЖДЕНО.\n"
                                  "Файл mc_core.py не найден или в нём нет функции launch.")
             return
         self.cfg["last_nick"] = nick
         save_cfg(self.cfg)
+        sound.launch()                # <-- взлёт синхронизации
         self.launching = True
         self.btn_play.setEnabled(False)
         self.status.set_busy(True)
         self.status.set_progress(None)
         self.open_console()
         threading.Thread(target=self._launch_job, args=(nick,), daemon=True).start()
+
+        
 
     def _launch_job(self, nick):
         try:
@@ -1058,6 +1093,7 @@ class Launcher(QMainWindow):
             if not self.cfg.get("debug_console"):
                 QTimer.singleShot(4000, self.console.close_me)
         else:
+            sound.denied() 
             self.console.log(">>> СИНХРОНИЗАЦИЯ ПРОВАЛЕНА", ERR)
             self.set_footer("СИНХРОНИЗАЦИЯ ПРОВАЛЕНА · СМОТРИ КОНСОЛЬ", ERR)
 

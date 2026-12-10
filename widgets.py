@@ -1,10 +1,12 @@
 import math, random, threading, time
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-                             QFrame, QSizeGrip, QGraphicsOpacityEffect)
-from PyQt6.QtCore import Qt, QTimer, QRectF, pyqtSignal, QPropertyAnimation, QEasingCurve
+from PyQt6.QtCore import (Qt, QTimer, QRectF, pyqtSignal, QPropertyAnimation,
+                          QEasingCurve, pyqtProperty, QSize)
 from PyQt6.QtGui import QPainter, QColor, QPen, QFont, QFontMetrics
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+                             QPushButton, QFrame, QGraphicsOpacityEffect)
 from theme import T, S, PLAY_QSS, TITLEBTN_QSS, qss, MONO, ELIDE
 from netprobe import ping_server
+
 
 
 HOST, PORT = "26.15.9.151", 25565   # твой Radmin-сервер из mc_core
@@ -427,3 +429,92 @@ class StatusOverlay(QWidget):
                 p.drawLine(int(x), by + 9, int(x + 9), by + 1)
                 x += 24
             p.restore()
+class ToggleSwitch(QWidget):
+    """Ползунок ВКЛ/ВЫКЛ в стиле панели оператора.
+    API совместим с QCheckBox: isChecked()/setChecked()/stateChanged."""
+
+    stateChanged = pyqtSignal(bool)
+
+    def __init__(self, text, parent=None):
+        super().__init__(parent)
+        self.label = text
+        self._checked = False
+        self._pos = 0.0          # 0..1 — положение бегунка
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setMinimumHeight(S(30))
+        self._anim = QPropertyAnimation(self, b"handlePos", self)
+        self._anim.setDuration(150)
+        self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
+
+    # --- публичный API как у QCheckBox ---
+    def isChecked(self):
+        return self._checked
+
+    def setChecked(self, on):
+        on = bool(on)
+        if on != self._checked:
+            self._checked = on
+            self._slide()
+            self.stateChanged.emit(on)
+        else:
+            self._pos = 1.0 if on else 0.0
+            self.update()
+
+    def toggle(self):
+        self.setChecked(not self._checked)
+
+    # --- анимация ---
+    def _slide(self):
+        self._anim.stop()
+        self._anim.setStartValue(self._pos)
+        self._anim.setEndValue(1.0 if self._checked else 0.0)
+        self._anim.start()
+
+    def _get_pos(self):
+        return self._pos
+
+    def _set_pos(self, v):
+        self._pos = float(v)
+        self.update()
+
+    handlePos = pyqtProperty(float, _get_pos, _set_pos)
+
+    def mousePressEvent(self, e):
+        self.toggle()
+
+    def sizeHint(self):
+        fm = QFontMetrics(QFont(MONO, S(11)))
+        return QSize(fm.horizontalAdvance(self.label) + S(80), S(30))
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        w, h = self.width(), self.height()
+        on = self._checked
+        tw, th = S(46), S(20)
+        ty = (h - th) // 2
+        tx = w - tw - 2
+        track = QColor(T["accent"]) if on else QColor(T["panel2"]).darker(160)
+        edge = QColor(T["accent"]) if on else QColor(T["border"])
+        p.setPen(QPen(edge, 1))
+        p.setBrush(track)
+        p.drawRoundedRect(QRectF(tx, ty, tw, th), th / 2, th / 2)
+        if on:  # свечение включённого трека
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setOpacity(0.22)
+            p.drawRoundedRect(QRectF(tx - 2, ty - 2, tw + 4, th + 4),
+                              th / 2, th / 2)
+            p.setOpacity(1.0)
+        # бегунок
+        r = th - S(6)
+        px = tx + 3 + self._pos * (tw - r - S(6))
+        p.setPen(QPen(edge, 1))
+        p.setBrush(QColor(T["panel"]) if not on
+                   else QColor(T["accent"]).darker(220))
+        p.drawEllipse(QRectF(px, ty + 3, r, r))
+        # подпись: включено — ярко, выключено — глухо
+        p.setPen(QColor(T["text"] if on else T["dim"]))
+        p.setFont(QFont(MONO, S(11), QFont.Weight.Bold))
+        p.drawText(QRectF(0, 0, w - tw - S(10), h),
+                   Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+                   self.label)

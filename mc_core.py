@@ -609,16 +609,6 @@ def verify_build(log=print):
     except Exception:
         problems.append("СЕРВЕР: ФАЙЛ SERVERS.DAT ПОВРЕЖДЁН")
 
-def server_online(timeout=3):
-    """TCP-пинг Minecraft-сервера: порт слушается — значит включен."""
-    try:
-        ip, port = RADMIN_SERVER_IP.rsplit(":", 1)
-        with socket.create_connection((ip, int(port)), timeout=timeout):
-            return True
-    except OSError:
-        return False
-
-
     # radmin vpn
     if not radmin_installed():
         problems.append("RADMIN VPN: НЕ УСТАНОВЛЕН")
@@ -628,7 +618,6 @@ def server_online(timeout=3):
         log("RADMIN VPN: OK")
 
     # лаунчер
-    import updater
     try:
         if not updater.launcher_is_current(log):
             problems.append("ЛАУНЧЕР: УСТАРЕЛ · ПЕРЕЗАПУСТИ ДЛЯ ОБНОВЛЕНИЯ")
@@ -636,6 +625,17 @@ def server_online(timeout=3):
         pass  # нет сети — не считаем это проблемой сборки
 
     return problems
+
+
+def server_online(timeout=3):
+    """TCP-пинг Minecraft-сервера: порт слушается — значит включен."""
+    try:
+        ip, port = RADMIN_SERVER_IP.rsplit(":", 1)
+        with socket.create_connection((ip, int(port)), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
 
 
 

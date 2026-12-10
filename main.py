@@ -1,9 +1,10 @@
 import updater
 import sys
 from PyQt6.QtWidgets import QApplication, QDialog
-from PyQt6.QtCore import QSettings
+from PyQt6.QtCore import QSettings, QTimer
 from launcher import Launcher
 from dialogs import AgreementScreen, GuideDialog
+import sound
 
 def log(msg):
     # Выводим в консоль (для отладки) и можно дублировать в GUI позже
@@ -16,6 +17,7 @@ updater.check_update(log)
 
 
 def main():
+   
     app = QApplication(sys.argv)
     app.setApplicationName("SteamPanick")
     app.setOrganizationName("PanickPanel")
@@ -42,7 +44,6 @@ def main():
         guide_settings.setValue("shown", True)
 
     sys.exit(app.exec())
-
 
 if __name__ == "__main__":
     main()

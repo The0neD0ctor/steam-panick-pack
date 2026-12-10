@@ -1,7 +1,7 @@
 # ================= САМООБНОВЛЕНИЕ ЛАУНЧЕРА =================
 import os, sys, json, subprocess, urllib.request
 
-LAUNCHER_VERSION = "2.2.0"
+LAUNCHER_VERSION = "2.3.0"
 UPDATE_INFO_URL = ("https://raw.githubusercontent.com/The0neD0ctor/"
                    "steam-panick-pack/main/launcher.json")
 UA = {"User-Agent": "SteamPanick/1.0"}
